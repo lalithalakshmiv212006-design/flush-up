@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlushUp - Sign Up</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .signup-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 700px;
+            margin: 0 auto;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .signup-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+
+        .language-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .language-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .logo {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .signup-header h1 {
+            font-size: 26px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .signup-header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.2);
+            height: 4px;
+            margin-top: 15px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: white;
+            height: 100%;
+            width: 33%;
+            transition: width 0.3s ease;
+        }
+
+        .signup-form {
+            padding: 40px 30px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #e74c3c;
+            margin-left: 3px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            outline: none;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-item input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .radio-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+
+        .info-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .password-requirements {
+            margin-top: 8px;
+        }
+
+        .requirement {
+            font-size: 12px;
+            margin: 4px 0;
+            color: #e74c3c;
+            transition: color 0.3s ease;
+        }
+
+        .requirement.valid {
+            color: #27ae60;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #f8f9fa;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #28a745;
+            display: none;
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #dc3545;
+            display: none;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .signup-form {
+                padding: 30px 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="signup-container">
+        <div class="signup-header">
+            <button class="language-toggle" id="languageToggle" onclick="toggleLanguage()">
+                <span id="langIcon">🌐</span>
+                <span id="langText">தமிழ்</span>
+            </button>
+            <div class="logo">🚽</div>
+            <h1 id="headerTitle">Create Your FlushUp Account</h1>
+            <p id="headerSubtitle">Join the smart sanitation community</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="signup-form">
+            <div class="success-message" id="successMessage"></div>
+            <div class="error-message" id="errorMessage"></div>
+
+            <form id="signupForm">
+                <!-- Section 1: Personal Information -->
+                <div class="section-title">
+                    <span class="section-number">1</span>
+                    Personal Information
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name <span class="required">*</span></label>
+                        <input type="text" id="firstName" name="firstName" placeholder="Enter your first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name <span class="required">*</span></label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Enter your last name" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" placeholder="+1 (123) 456-7890" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dob">Date of Birth <span class="required">*</span></label>
+                        <input type="date" id="dob" name="dob" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender <span class="required">*</span></label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                            <option value="prefer-not-to-say">Prefer not to say</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" placeholder="Enter your full address"></textarea>
+                </div>
+
+                <!-- Section 2: Account Security -->
+                <div class="section-title">
+                    <span class="section-number">2</span>
+                    Account Security
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password <span class="required">*</span></label>
+                        <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+                        <div class="password-requirements">
+                            <p class="requirement" id="lengthReq">✗ At least 8 characters</p>
+                            <p class="requirement" id="numberReq">✗ Contains at least one number</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" required>
+                        <p class="requirement" id="matchReq" style="display:none;">✗ Passwords must match</p>
+                    </div>
+                </div>
+
+                <!-- Section 3: Accessibility & Preferences -->
+                <div class="section-title">
+                    <span class="section-number">3</span>
+                    Accessibility & Preferences
+                </div>
+
+                <div class="form-group">
+                    <label>Do you require accessible facilities? <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="accessibilityYes" name="accessibility" value="yes" required>
+                            <label for="accessibilityYes">Yes</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="accessibilityNo" name="accessibility" value="no">
+                            <label for="accessibilityNo">No</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="disabilityOptions" style="display: none;">
+                    <label>Please select applicable accessibility needs:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="wheelchair" name="disability[]" value="wheelchair">
+                            <label for="wheelchair">Wheelchair Accessible</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="visualImpairment" name="disability[]" value="visual">
+                            <label for="visualImpairment">Visual Impairment Support</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="hearingImpairment" name="disability[]" value="hearing">
+                            <label for="hearingImpairment">Hearing Impairment Support</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="mobilityAid" name="disability[]" value="mobility">
+                            <label for="mobilityAid">Mobility Aid Support (Walker, Crutches, etc.)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="otherDisability" name="disability[]" value="other">
+                            <label for="otherDisability">Other (please specify below)</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="otherDisabilityDetails" style="display: none;">
+                    <label for="disabilityNotes">Please specify other accessibility needs:</label>
+                    <textarea id="disabilityNotes" name="disabilityNotes" placeholder="Describe your specific accessibility requirements"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Toilet Facilities:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="childFriendly" name="preferences[]" value="child-friendly">
+                            <label for="childFriendly">Child-Friendly Facilities</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="familyRestroom" name="preferences[]" value="family">
+                            <label for="familyRestroom">Family Restrooms</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="genderNeutral" name="preferences[]" value="gender-neutral">
+                            <label for="genderNeutral">Gender-Neutral Facilities</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="cleaningStation" name="preferences[]" value="cleaning">
+                            <label for="cleaningStation">Baby Changing/Cleaning Stations</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Additional Information -->
+                <div class="section-title">
+                    <span class="section-number">4</span>
+                    Additional Information
+                </div>
+
+                <div class="form-group">
+                    <label for="emergencyContact">Emergency Contact Name</label>
+                    <input type="text" id="emergencyContact" name="emergencyContact" placeholder="Enter emergency contact name">
+                </div>
+
+                <div class="form-group">
+                    <label for="emergencyPhone">Emergency Contact Phone</label>
+                    <input type="tel" id="emergencyPhone" name="emergencyPhone" placeholder="+1 (123) 456-7890">
+                </div>
+
+                <div class="form-group">
+                    <label>Notification Preferences:</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="emailNotif" name="notifications[]" value="email" checked>
+                            <label for="emailNotif">Email notifications for nearby facilities</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="smsNotif" name="notifications[]" value="sms">
+                            <label for="smsNotif">SMS alerts for urgent updates</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="pushNotif" name="notifications[]" value="push" checked>
+                            <label for="pushNotif">Push notifications in app</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms">I agree to the Terms of Service and Privacy Policy <span class="required">*</span></label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='login.html'">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Account</button>
+                </div>
+            </form>
+
+            <div class="login-link">
+                Already have an account? <a href="login.html">Sign In</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Show/hide disability options based on accessibility selection
+        document.querySelectorAll('input[name="accessibility"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const disabilityOptions = document.getElementById('disabilityOptions');
+                if (this.value === 'yes') {
+                    disabilityOptions.style.display = 'block';
+                } else {
+                    disabilityOptions.style.display = 'none';
+                }
+                updateProgress();
+            });
+        });
+
+        // Show/hide other disability details
+        document.getElementById('otherDisability').addEventListener('change', function() {
+            const otherDetails = document.getElementById('otherDisabilityDetails');
+            otherDetails.style.display = this.checked ? 'block' : 'none';
+        });
+
+        // Progress bar update
+        function updateProgress() {
+            const form = document.getElementById('signupForm');
+            const inputs = form.querySelectorAll('input[required], select[required]');
+            let filled = 0;
+            
+            inputs.forEach(input => {
+                if (input.type === 'radio') {
+                    if (document.querySelector(`input[name="${input.name}"]:checked`)) {
+                        filled++;
+                    }
+                } else if (input.value.trim() !== '') {
+                    filled++;
+                }
+            });
+            
+            const percentage = (filled / inputs.length) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+        }
+
+        // Add event listeners to update progress
+        document.querySelectorAll('input, select, textarea').forEach(element => {
+            element.addEventListener('input', updateProgress);
+            element.addEventListener('change', updateProgress);
+        });
+
+        // Form submission
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Hide previous messages
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+            
+            // Validate passwords match
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showError(currentLanguage === 'en' ? 'Passwords do not match!' : 'கடவுச்சொற்கள் பொருந்தவில்லை!');
+                return;
+            }
+            
+            // Validate password strength - must be at least 8 characters
+            if (password.length < 8) {
+                showError(currentLanguage === 'en' ? 'Password must be at least 8 characters long' : 'கடவுச்சொல் குறைந்தபட்சம் 8 எழுத்துக்களாக இருக்க வேண்டும்');
+                return;
+            }
+            
+            // Validate password contains at least one number
+            if (!/\d/.test(password)) {
+                showError(currentLanguage === 'en' ? 'Password must contain at least one number' : 'கடவுச்சொல் குறைந்தபட்சம் ஒரு எண்ணைக் கொண்டிருக்க வேண்டும்');
+                return;
+            }
+            
+            // Check terms acceptance
+            if (!document.getElementById('terms').checked) {
+                showError('Please accept the Terms of Service and Privacy Policy');
+                return;
+            }
+            
+            // Collect form data
+            const formData = new FormData(this);
+            const userData = {
+                personalInfo: {
+                    firstName: formData.get('firstName'),
+                    lastName: formData.get('lastName'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    dob: formData.get('dob'),
+                    gender: formData.get('gender'),
+                    address: formData.get('address')
+                },
+                security: {
+                    password: formData.get('password')
+                },
+                accessibility: {
+                    needsAccessibility: formData.get('accessibility') === 'yes',
+                    disabilityTypes: formData.getAll('disability[]'),
+                    notes: formData.get('disabilityNotes')
+                },
+                preferences: {
+                    facilityTypes: formData.getAll('preferences[]'),
+                    notifications: formData.getAll('notifications[]')
+                },
+                emergency: {
+                    contactName: formData.get('emergencyContact'),
+                    contactPhone: formData.get('emergencyPhone')
+                }
+            };
+            
+            // Simulate account creation
+            simulateSignup(userData);
+        });
+
+        function simulateSignup(userData) {
+            const submitBtn = document.querySelector('.btn-primary');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Creating Account...';
+            submitBtn.disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Store user data (in real app, this would be sent to backend)
+                localStorage.setItem('flushupUser', JSON.stringify(userData));
+                
+                showSuccess('Account created successfully! Redirecting to dashboard...');
+                
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            }, 1500);
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            errorDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+            successDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Real-time password validation
+        const passwordInput = document.getElementById('password');
+        const confirmPasswordInput = document.getElementById('confirmPassword');
+        const lengthReq = document.getElementById('lengthReq');
+        const numberReq = document.getElementById('numberReq');
+        const matchReq = document.getElementById('matchReq');
+
+        function updatePasswordRequirements() {
+            const t = translations[currentLanguage];
+            const password = passwordInput.value;
+            
+            // Check length requirement
+            if (password.length >= 8) {
+                lengthReq.textContent = t.lengthReqValid;
+                lengthReq.classList.add('valid');
+            } else {
+                lengthReq.textContent = t.lengthReqInvalid;
+                lengthReq.classList.remove('valid');
+            }
+            
+            // Check number requirement
+            if (/\d/.test(password)) {
+                numberReq.textContent = t.numberReqValid;
+                numberReq.classList.add('valid');
+            } else {
+                numberReq.textContent = t.numberReqInvalid;
+                numberReq.classList.remove('valid');
+            }
+
+            // Check password match if confirm password has value
+            if (confirmPasswordInput.value) {
+                checkPasswordMatch();
+            }
+        }
+
+        passwordInput.addEventListener('input', updatePasswordRequirements);
+
+        confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+
+        function checkPasswordMatch() {
+            const t = translations[currentLanguage];
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+            
+            if (confirmPassword) {
+                matchReq.style.display = 'block';
+                if (password === confirmPassword) {
+                    matchReq.textContent = t.matchReqValid;
+                    matchReq.classList.add('valid');
+                } else {
+                    matchReq.textContent = t.matchReqInvalid;
+                    matchReq.classList.remove('valid');
+                }
+            } else {
+                matchReq.style.display = 'none';
+            }
+        }
+
+        // Initialize progress on page load
+        updateProgress();
+
+        // Language translations
+        let currentLanguage = localStorage.getItem('flushupLanguage') || 'en';
+
+        const translations = {
+            en: {
+                langText: 'தமிழ்',
+                headerTitle: 'Create Your FlushUp Account',
+                headerSubtitle: 'Join the smart sanitation community',
+                section1: 'Personal Information',
+                section2: 'Account Security',
+                section3: 'Accessibility & Preferences',
+                section4: 'Additional Information',
+                firstName: 'First Name',
+                lastName: 'Last Name',
+                email: 'Email Address',
+                phone: 'Phone Number',
+                dob: 'Date of Birth',
+                gender: 'Gender',
+                selectGender: 'Select Gender',
+                male: 'Male',
+                female: 'Female',
+                other: 'Other',
+                preferNotToSay: 'Prefer not to say',
+                address: 'Address',
+                addressPlaceholder: 'Enter your full address',
+                password: 'Password',
+                confirmPassword: 'Confirm Password',
+                passwordInfo: 'At least 8 characters with letters and numbers',
+                passwordPlaceholder: 'Create a strong password',
+                confirmPasswordPlaceholder: 'Re-enter your password',
+                lengthReqValid: '✓ At least 8 characters',
+                lengthReqInvalid: '✗ At least 8 characters',
+                numberReqValid: '✓ Contains at least one number',
+                numberReqInvalid: '✗ Contains at least one number',
+                matchReqValid: '✓ Passwords match',
+                matchReqInvalid: '✗ Passwords must match',
+                accessibilityQuestion: 'Do you require accessible facilities?',
+                yes: 'Yes',
+                no: 'No',
+                accessibilityNeeds: 'Please select applicable accessibility needs:',
+                wheelchair: 'Wheelchair Accessible',
+                visualImpairment: 'Visual Impairment Support',
+                hearingImpairment: 'Hearing Impairment Support',
+                mobilityAid: 'Mobility Aid Support (Walker, Crutches, etc.)',
+                otherDisability: 'Other (please specify below)',
+                specifyAccessibility: 'Please specify other accessibility needs:',
+                accessibilityPlaceholder: 'Describe your specific accessibility requirements',
+                preferredFacilities: 'Preferred Toilet Facilities:',
+                childFriendly: 'Child-Friendly Facilities',
+                familyRestroom: 'Family Restrooms',
+                genderNeutral: 'Gender-Neutral Facilities',
+                cleaningStation: 'Baby Changing/Cleaning Stations',
+                emergencyContact: 'Emergency Contact Name',
+                emergencyContactPlaceholder: 'Enter emergency contact name',
+                emergencyPhone: 'Emergency Contact Phone',
+                notificationPreferences: 'Notification Preferences:',
+                emailNotif: 'Email notifications for nearby facilities',
+                smsNotif: 'SMS alerts for urgent updates',
+                pushNotif: 'Push notifications in app',
+                terms: 'I agree to the Terms of Service and Privacy Policy',
+                cancel: 'Cancel',
+                createAccount: 'Create Account',
+                alreadyHaveAccount: 'Already have an account?',
+                signIn: 'Sign In',
+                firstNamePlaceholder: 'Enter your first name',
+                lastNamePlaceholder: 'Enter your last name',
+                emailPlaceholder: 'your.email@example.com',
+                phonePlaceholder: '+1 (123) 456-7890'
+            },
+            ta: {
+                langText: 'English',
+                headerTitle: 'உங்கள் FlushUp கணக்கை உருவாக்கவும்',
+                headerSubtitle: 'ஸ்மார்ட் சுகாதார சமூகத்தில் சேரவும்',
+                section1: 'தனிப்பட்ட தகவல்',
+                section2: 'கணக்கு பாதுகாப்பு',
+                section3: 'அணுகல் மற்றும் விருப்பத்தேர்வுகள்',
+                section4: 'கூடுதல் தகவல்',
+                firstName: 'முதல் பெயர்',
+                lastName: 'கடைசி பெயர்',
+                email: 'மின்னஞ்சல் முகவரி',
+                phone: 'தொலைபேசி எண்',
+                dob: 'பிறந்த தேதி',
+                gender: 'பாலினம்',
+                selectGender: 'பாலினத்தை தேர்ந்தெடுக்கவும்',
+                male: 'ஆண்',
+                female: 'பெண்',
+                other: 'மற்றவை',
+                preferNotToSay: 'சொல்ல விரும்பவில்லை',
+                address: 'முகவரி',
+                addressPlaceholder: 'உங்கள் முழு முகவரியை உள்ளிடவும்',
+                password: 'கடவுச்சொல்',
+                confirmPassword: 'கடவுச்சொல்லை உறுதிப்படுத்தவும்',
+                passwordInfo: 'குறைந்தபட்சம் 8 எழுத்துக்கள் மற்றும் எண்கள்',
+                passwordPlaceholder: 'வலுவான கடவுச்சொல்லை உருவாக்கவும்',
+                confirmPasswordPlaceholder: 'உங்கள் கடவுச்சொல்லை மீண்டும் உள்ளிடவும்',
+                lengthReqValid: '✓ குறைந்தபட்சம் 8 எழுத்துக்கள்',
+                lengthReqInvalid: '✗ குறைந்தபட்சம் 8 எழுத்துக்கள்',
+                numberReqValid: '✓ குறைந்தபட்சம் ஒரு எண் உள்ளது',
+                numberReqInvalid: '✗ குறைந்தபட்சம் ஒரு எண் இருக்க வேண்டும்',
+                matchReqValid: '✓ கடவுச்சொற்கள் பொருந்துகின்றன',
+                matchReqInvalid: '✗ கடவுச்சொற்கள் பொருந்த வேண்டும்',
+                accessibilityQuestion: 'உங்களுக்கு அணுகக்கூடிய வசதிகள் தேவையா?',
+                yes: 'ஆம்',
+                no: 'இல்லை',
+                accessibilityNeeds: 'பொருந்தக்கூடிய அணுகல் தேவைகளைத் தேர்ந்தெடுக்கவும்:',
+                wheelchair: 'சக்கர நாற்காலி அணுகல்',
+                visualImpairment: 'பார்வை குறைபாடு ஆதரவு',
+                hearingImpairment: 'செவித்திறன் குறைபாடு ஆதரவு',
+                mobilityAid: 'இயக்க உதவி ஆதரவு (வாக்கர், ஊன்றுகோல் போன்றவை)',
+                otherDisability: 'மற்றவை (கீழே குறிப்பிடவும்)',
+                specifyAccessibility: 'மற்ற அணுகல் தேவைகளைக் குறிப்பிடவும்:',
+                accessibilityPlaceholder: 'உங்கள் குறிப்பிட்ட அணுகல் தேவைகளை விவரிக்கவும்',
+                preferredFacilities: 'விருப்பமான கழிவறை வசதிகள்:',
+                childFriendly: 'குழந்தை-நட்பு வசதிகள்',
+                familyRestroom: 'குடும்ப கழிவறைகள்',
+                genderNeutral: 'பாலின-நடுநிலை வசதிகள்',
+                cleaningStation: 'குழந்தை மாற்றுதல்/சுத்தம் செய்யும் நிலையங்கள்',
+                emergencyContact: 'அவசரகால தொடர்பு பெயர்',
+                emergencyContactPlaceholder: 'அவசரகால தொடர்பு பெயரை உள்ளிடவும்',
+                emergencyPhone: 'அவசரகால தொடர்பு தொலைபேசி',
+                notificationPreferences: 'அறிவிப்பு விருப்பத்தேர்வுகள்:',
+                emailNotif: 'அருகிலுள்ள வசதிகளுக்கான மின்னஞ்சல் அறிவிப்புகள்',
+                smsNotif: 'அவசர புதுப்பிப்புகளுக்கான SMS எச்சரிக்கைகள்',
+                pushNotif: 'பயன்பாட்டில் புஷ் அறிவிப்புகள்',
+                terms: 'நான் சேவை விதிமுறைகள் மற்றும் தனியுரிமை கொள்கையை ஏற்றுக்கொள்கிறேன்',
+                cancel: 'ரத்து செய்',
+                createAccount: 'கணக்கை உருவாக்கு',
+                alreadyHaveAccount: 'ஏற்கனவே ஒரு கணக்கு உள்ளதா?',
+                signIn: 'உள்நுழைக',
+                firstNamePlaceholder: 'உங்கள் முதல் பெயரை உள்ளிடவும்',
+                lastNamePlaceholder: 'உங்கள் கடைசி பெயரை உள்ளிடவும்',
+                emailPlaceholder: 'your.email@example.com',
+                phonePlaceholder: '+91 (123) 456-7890'
+            }
+        };
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'ta' : 'en';
+            localStorage.setItem('flushupLanguage', currentLanguage);
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            const t = translations[currentLanguage];
+            
+            // Helper function to safely update element
+            function safeUpdate(selector, property, value) {
+                const element = typeof selector === 'string' ? document.querySelector(selector) : selector;
+                if (element) {
+                    element[property] = value;
+                }
+            }
+            
+            function safeUpdateById(id, property, value) {
+                const element = document.getElementById(id);
+                if (element) {
+                    element[property] = value;
+                }
+            }
+            
+            // Update header
+            safeUpdateById('langText', 'textContent', t.langText);
+            safeUpdateById('headerTitle', 'textContent', t.headerTitle);
+            safeUpdateById('headerSubtitle', 'textContent', t.headerSubtitle);
+            
+            // Update section titles
+            const sectionTitles = document.querySelectorAll('.section-title');
+            if (sectionTitles[0] && sectionTitles[0].childNodes[2]) sectionTitles[0].childNodes[2].textContent = ' ' + t.section1;
+            if (sectionTitles[1] && sectionTitles[1].childNodes[2]) sectionTitles[1].childNodes[2].textContent = ' ' + t.section2;
+            if (sectionTitles[2] && sectionTitles[2].childNodes[2]) sectionTitles[2].childNodes[2].textContent = ' ' + t.section3;
+            if (sectionTitles[3] && sectionTitles[3].childNodes[2]) sectionTitles[3].childNodes[2].textContent = ' ' + t.section4;
+            
+            // Update form labels and placeholders
+            safeUpdate('label[for="firstName"]', 'innerHTML', t.firstName + ' <span class="required">*</span>');
+            safeUpdateById('firstName', 'placeholder', t.firstNamePlaceholder);
+            
+            safeUpdate('label[for="lastName"]', 'innerHTML', t.lastName + ' <span class="required">*</span>');
+            safeUpdateById('lastName', 'placeholder', t.lastNamePlaceholder);
+            
+            safeUpdate('label[for="email"]', 'innerHTML', t.email + ' <span class="required">*</span>');
+            safeUpdateById('email', 'placeholder', t.emailPlaceholder);
+            
+            safeUpdate('label[for="phone"]', 'innerHTML', t.phone + ' <span class="required">*</span>');
+            safeUpdateById('phone', 'placeholder', t.phonePlaceholder);
+            
+            safeUpdate('label[for="dob"]', 'innerHTML', t.dob + ' <span class="required">*</span>');
+            
+            safeUpdate('label[for="gender"]', 'innerHTML', t.gender + ' <span class="required">*</span>');
+            safeUpdate('#gender option[value=""]', 'textContent', t.selectGender);
+            safeUpdate('#gender option[value="male"]', 'textContent', t.male);
+            safeUpdate('#gender option[value="female"]', 'textContent', t.female);
+            safeUpdate('#gender option[value="other"]', 'textContent', t.other);
+            safeUpdate('#gender option[value="prefer-not-to-say"]', 'textContent', t.preferNotToSay);
+            
+            safeUpdate('label[for="address"]', 'textContent', t.address);
+            safeUpdateById('address', 'placeholder', t.addressPlaceholder);
+            
+            safeUpdate('label[for="password"]', 'innerHTML', t.password + ' <span class="required">*</span>');
+            safeUpdateById('password', 'placeholder', t.passwordPlaceholder);
+            const passwordLabel = document.querySelector('label[for="password"]');
+            if (passwordLabel && passwordLabel.nextElementSibling && passwordLabel.nextElementSibling.nextElementSibling) {
+                passwordLabel.nextElementSibling.nextElementSibling.textContent = t.passwordInfo;
+            }
+            
+            safeUpdate('label[for="confirmPassword"]', 'innerHTML', t.confirmPassword + ' <span class="required">*</span>');
+            safeUpdateById('confirmPassword', 'placeholder', t.confirmPasswordPlaceholder);
+            
+            // Accessibility section
+            const accessYesLabel = document.querySelector('label[for="accessibilityYes"]');
+            if (accessYesLabel && accessYesLabel.parentElement && accessYesLabel.parentElement.previousElementSibling) {
+                accessYesLabel.parentElement.previousElementSibling.innerHTML = t.accessibilityQuestion + ' <span class="required">*</span>';
+            }
+            safeUpdate('label[for="accessibilityYes"]', 'textContent', t.yes);
+            safeUpdate('label[for="accessibilityNo"]', 'textContent', t.no);
+            
+            safeUpdate('#disabilityOptions > label', 'textContent', t.accessibilityNeeds);
+            safeUpdate('label[for="wheelchair"]', 'textContent', t.wheelchair);
+            safeUpdate('label[for="visualImpairment"]', 'textContent', t.visualImpairment);
+            safeUpdate('label[for="hearingImpairment"]', 'textContent', t.hearingImpairment);
+            safeUpdate('label[for="mobilityAid"]', 'textContent', t.mobilityAid);
+            safeUpdate('label[for="otherDisability"]', 'textContent', t.otherDisability);
+            
+            safeUpdate('label[for="disabilityNotes"]', 'textContent', t.specifyAccessibility);
+            safeUpdateById('disabilityNotes', 'placeholder', t.accessibilityPlaceholder);
+            
+            // Preferences
+            const preferencesLabel = document.querySelectorAll('.form-group > label')[13];
+            if (preferencesLabel) preferencesLabel.textContent = t.preferredFacilities;
+            
+            safeUpdate('label[for="childFriendly"]', 'textContent', t.childFriendly);
+            safeUpdate('label[for="familyRestroom"]', 'textContent', t.familyRestroom);
+            safeUpdate('label[for="genderNeutral"]', 'textContent', t.genderNeutral);
+            safeUpdate('label[for="cleaningStation"]', 'textContent', t.cleaningStation);
+            
+            // Additional information
+            safeUpdate('label[for="emergencyContact"]', 'textContent', t.emergencyContact);
+            safeUpdateById('emergencyContact', 'placeholder', t.emergencyContactPlaceholder);
+            
+            safeUpdate('label[for="emergencyPhone"]', 'textContent', t.emergencyPhone);
+            safeUpdateById('emergencyPhone', 'placeholder', t.phonePlaceholder);
+            
+            // Notification preferences
+            const notifLabel = document.querySelectorAll('.form-group > label')[16];
+            if (notifLabel) notifLabel.textContent = t.notificationPreferences;
+            
+            safeUpdate('label[for="emailNotif"]', 'textContent', t.emailNotif);
+            safeUpdate('label[for="smsNotif"]', 'textContent', t.smsNotif);
+            safeUpdate('label[for="pushNotif"]', 'textContent', t.pushNotif);
+            
+            safeUpdate('label[for="terms"]', 'innerHTML', t.terms + ' <span class="required">*</span>');
+            
+            // Buttons
+            const buttons = document.querySelectorAll('.btn');
+            if (buttons[0]) buttons[0].textContent = t.cancel;
+            if (buttons[1]) buttons[1].textContent = t.createAccount;
+            
+            // Login link
+            const loginLink = document.querySelector('.login-link');
+            if (loginLink) {
+                loginLink.innerHTML = t.alreadyHaveAccount + ' <a href="login.html">' + t.signIn + '</a>';
+            }
+        }
+
+        // Load language preference on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            updateLanguage();
+        });
+    </script>
+</body>
+</html>

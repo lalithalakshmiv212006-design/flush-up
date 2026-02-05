@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlushUp - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -350px;
+            width: 350px;
+            height: 100%;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: left 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .close-sidebar {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+
+        .close-sidebar:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar-content {
+            padding: 20px;
+        }
+
+        .user-profile {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+            margin-bottom: 20px;
+        }
+
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            margin: 0 auto 15px;
+        }
+
+        .user-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .user-email {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .menu-section {
+            margin-bottom: 25px;
+        }
+
+        .menu-section-title {
+            font-size: 12px;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            padding: 0 10px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-bottom: 5px;
+        }
+
+        .menu-item:hover {
+            background: #f5f7fa;
+            transform: translateX(5px);
+        }
+
+        .menu-item-icon {
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .menu-item-text {
+            flex: 1;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .logout-menu-item {
+            color: #e74c3c;
+            border-top: 1px solid #f0f0f0;
+            margin-top: 20px;
+            padding-top: 20px;
+        }
+
+        .logout-menu-item:hover {
+            background: #fee;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        .menu-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .navbar-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .language-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .language-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .welcome-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .welcome-section h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .stat-title {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            color: #333;
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .quick-actions {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .quick-actions h2 {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .recent-activity {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .recent-activity h2 {
+            color: #333;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .activity-item {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-icon {
+            font-size: 24px;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-title {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .activity-time {
+            color: #999;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: row;
+                padding: 12px 20px;
+            }
+
+            .navbar-brand {
+                font-size: 20px;
+            }
+
+            .sidebar {
+                width: 100%;
+                left: -100%;
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2 id="sidebarTitle">Menu</h2>
+            <button class="close-sidebar" onclick="toggleSidebar()">×</button>
+        </div>
+        <div class="sidebar-content">
+            <div class="user-profile">
+                <div class="user-avatar">👤</div>
+                <div class="user-name" id="userName">User Name</div>
+                <div class="user-email" id="userEmail"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="92e7e1f7e0d2f4fee7e1fae7e2bcf1fdff">[email&#160;protected]</a></div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title" id="menuSectionAccount">Account</div>
+                <a class="menu-item" href="#" onclick="navigateTo('profile')">
+                    <span class="menu-item-icon">👤</span>
+                    <span class="menu-item-text" id="menuProfile">My Profile</span>
+                </a>
+                <a class="menu-item" href="#" onclick="navigateTo('settings')">
+                    <span class="menu-item-icon">⚙️</span>
+                    <span class="menu-item-text" id="menuSettings">Settings</span>
+                </a>
+                <a class="menu-item" href="#" onclick="navigateTo('accessibility')">
+                    <span class="menu-item-icon">♿</span>
+                    <span class="menu-item-text" id="menuAccessibility">Accessibility</span>
+                </a>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title" id="menuSectionActivity">Activity</div>
+                <a class="menu-item" href="#" onclick="navigateTo('reviews')">
+                    <span class="menu-item-icon">⭐</span>
+                    <span class="menu-item-text" id="menuReviews">My Reviews</span>
+                </a>
+                <a class="menu-item" href="#" onclick="navigateTo('saved')">
+                    <span class="menu-item-icon">💾</span>
+                    <span class="menu-item-text" id="menuSaved">Saved Locations</span>
+                </a>
+                <a class="menu-item" href="#" onclick="navigateTo('history')">
+                    <span class="menu-item-icon">📜</span>
+                    <span class="menu-item-text" id="menuHistory">History</span>
+                </a>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title" id="menuSectionHelp">Help & Support</div>
+                <a class="menu-item" href="#" onclick="navigateTo('help')">
+                    <span class="menu-item-icon">❓</span>
+                    <span class="menu-item-text" id="menuHelp">Help Center</span>
+                </a>
+                <a class="menu-item" href="#" onclick="navigateTo('feedback')">
+                    <span class="menu-item-icon">💬</span>
+                    <span class="menu-item-text" id="menuFeedback">Send Feedback</span>
+                </a>
+                <a class="menu-item" href="#" onclick="navigateTo('about')">
+                    <span class="menu-item-icon">ℹ️</span>
+                    <span class="menu-item-text" id="menuAbout">About FlushUp</span>
+                </a>
+            </div>
+
+            <a class="menu-item logout-menu-item" href="#" onclick="logout()">
+                <span class="menu-item-icon">🚪</span>
+                <span class="menu-item-text" id="menuLogout">Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <span>🚽</span>
+            <span id="brandName">FlushUp</span>
+        </div>
+        <div class="navbar-menu">
+            <button class="language-toggle" id="languageToggle" onclick="toggleLanguage()">
+                <span id="langIcon">🌐</span>
+                <span id="langText">தமிழ்</span>
+            </button>
+            <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="welcome-section">
+            <h1 id="welcomeTitle">Welcome back!</h1>
+            <p id="welcomeSubtitle">Here's what's happening with your sanitation access today.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📍</div>
+                <div class="stat-title" id="nearbyTitle">Nearby Toilets</div>
+                <div class="stat-value">12</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-title" id="ratingsTitle">Your Reviews</div>
+                <div class="stat-value">8</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-title" id="favoritesTitle">Saved Locations</div>
+                <div class="stat-value">5</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🔔</div>
+                <div class="stat-title" id="alertsTitle">Active Alerts</div>
+                <div class="stat-value">2</div>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <h2 id="quickActionsTitle">Quick Actions</h2>
+            <div class="action-buttons">
+                <button class="action-btn" id="findToiletBtn">
+                    <span>🔍</span>
+                    <span id="findToiletText">Find Nearest Toilet</span>
+                </button>
+                <button class="action-btn" id="reportIssueBtn">
+                    <span>⚠️</span>
+                    <span id="reportIssueText">Report Issue</span>
+                </button>
+                <button class="action-btn" id="addReviewBtn">
+                    <span>✍️</span>
+                    <span id="addReviewText">Add Review</span>
+                </button>
+                <button class="action-btn" id="viewMapBtn">
+                    <span>🗺️</span>
+                    <span id="viewMapText">View Map</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="recent-activity">
+            <h2 id="recentActivityTitle">Recent Activity</h2>
+            <div class="activity-item">
+                <div class="activity-icon">📝</div>
+                <div class="activity-content">
+                    <div class="activity-title" id="activity1">Reviewed "Central Station Toilet"</div>
+                    <div class="activity-time" id="activity1Time">2 hours ago</div>
+                </div>
+            </div>
+            <div class="activity-item">
+                <div class="activity-icon">📍</div>
+                <div class="activity-content">
+                    <div class="activity-title" id="activity2">Found toilet near your location</div>
+                    <div class="activity-time" id="activity2Time">5 hours ago</div>
+                </div>
+            </div>
+            <div class="activity-item">
+                <div class="activity-icon">💾</div>
+                <div class="activity-content">
+                    <div class="activity-title" id="activity3">Saved "Park Avenue Restroom"</div>
+                    <div class="activity-time" id="activity3Time">Yesterday</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Check if user is logged in and load user data
+        const userDataStr = localStorage.getItem('flushupUser');
+        if (!userDataStr) {
+            window.location.href = 'login.html';
+        }
+
+        let userData = null;
+        try {
+            userData = JSON.parse(userDataStr);
+        } catch (e) {
+            console.error('Error parsing user data:', e);
+        }
+
+        // Update user info in sidebar
+        window.addEventListener('DOMContentLoaded', function() {
+            if (userData && userData.personalInfo) {
+                const userName = `${userData.personalInfo.firstName || ''} ${userData.personalInfo.lastName || ''}`.trim();
+                const userEmail = userData.personalInfo.email || 'user@flushup.com';
+                
+                document.getElementById('userName').textContent = userName || 'User Name';
+                document.getElementById('userEmail').textContent = userEmail;
+            }
+            updateLanguage();
+        });
+
+        // Sidebar toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // Navigation function
+        function navigateTo(page) {
+            if (page === 'profile') {
+                showProfile();
+            } else {
+                console.log('Navigating to:', page);
+                // In production, this would navigate to actual pages
+                alert(currentLanguage === 'en' ? `Navigating to ${page}...` : `${page} க்கு செல்கிறது...`);
+            }
+            toggleSidebar();
+        }
+
+        // Show profile view
+        function showProfile() {
+            if (!userData || !userData.personalInfo) {
+                alert(currentLanguage === 'en' ? 'No profile data available' : 'சுயவிவர தரவு இல்லை');
+                return;
+            }
+
+            const t = translations[currentLanguage];
+            const personal = userData.personalInfo;
+            const accessibility = userData.accessibility || {};
+            const preferences = userData.preferences || {};
+            const emergency = userData.emergency || {};
+
+            // Create profile view HTML
+            const profileHTML = `
+                <div style="background: white; border-radius: 15px; padding: 30px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid #f0f0f0;">
+                        <h2 style="color: #333; font-size: 24px; margin: 0;">${t.menuProfile}</h2>
+                        <button onclick="closeProfile()" style="background: #f0f0f0; border: none; padding: 8px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; color: #666;">
+                            ${currentLanguage === 'en' ? 'Close' : 'மூடு'}
+                        </button>
+                    </div>
+
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <div style="width: 100px; height: 100px; border-radius: 50%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; font-size: 48px; margin: 0 auto 15px;">👤</div>
+                        <h3 style="font-size: 22px; color: #333; margin-bottom: 5px;">${personal.firstName} ${personal.lastName}</h3>
+                        <p style="color: #666; font-size: 14px;">${personal.email}</p>
+                    </div>
+
+                    <div style="display: grid; gap: 25px;">
+                        <!-- Personal Information Section -->
+                        <div>
+                            <h4 style="font-size: 16px; font-weight: 600; color: #667eea; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                                <span>👤</span> ${currentLanguage === 'en' ? 'Personal Information' : 'தனிப்பட்ட தகவல்'}
+                            </h4>
+                            <div style="display: grid; gap: 12px; background: #f5f7fa; padding: 20px; border-radius: 10px;">
+                                <div style="display: grid; grid-template-columns: 140px 1fr; gap: 10px;">
+                                    <span style="color: #666; font-weight: 500;">${currentLanguage === 'en' ? 'Phone' : 'தொலைபேசி'}:</span>
+                                    <span style="color: #333;">${personal.phone || 'N/A'}</span>
+                                </div>
+                                <div style="display: grid; grid-template-columns: 140px 1fr; gap: 10px;">
+                                    <span style="color: #666; font-weight: 500;">${currentLanguage === 'en' ? 'Date of Birth' : 'பிறந்த தேதி'}:</span>
+                                    <span style="color: #333;">${personal.dob || 'N/A'}</span>
+                                </div>
+                                <div style="display: grid; grid-template-columns: 140px 1fr; gap: 10px;">
+                                    <span style="color: #666; font-weight: 500;">${currentLanguage === 'en' ? 'Gender' : 'பாலினம்'}:</span>
+                                    <span style="color: #333;">${personal.gender || 'N/A'}</span>
+                                </div>
+                                <div style="display: grid; grid-template-columns: 140px 1fr; gap: 10px;">
+                                    <span style="color: #666; font-weight: 500;">${currentLanguage === 'en' ? 'Address' : 'முகவரி'}:</span>
+                                    <span style="color: #333;">${personal.address || 'N/A'}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        ${accessibility.needsAccessibility ? `
+                        <div>
+                            <h4 style="font-size: 16px; font-weight: 600; color: #667eea; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                                <span>♿</span> ${currentLanguage === 'en' ? 'Accessibility Needs' : 'அணுகல் தேவைகள்'}
+                            </h4>
+                            <div style="background: #f5f7fa; padding: 20px; border-radius: 10px;">
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+                                    ${(accessibility.disabilityTypes || []).map(type => 
+                                        `<span style="background: white; padding: 6px 12px; border-radius: 20px; font-size: 13px; color: #667eea; border: 1px solid #667eea;">${type}</span>`
+                                    ).join('')}
+                                </div>
+                                ${accessibility.notes ? `<p style="color: #666; font-size: 14px; margin-top: 10px;"><strong>${currentLanguage === 'en' ? 'Notes' : 'குறிப்புகள்'}:</strong> ${accessibility.notes}</p>` : ''}
+                            </div>
+                        </div>
+                        ` : ''}
+
+                        ${preferences.facilityTypes && preferences.facilityTypes.length > 0 ? `
+                        <div>
+                            <h4 style="font-size: 16px; font-weight: 600; color: #667eea; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                                <span>⭐</span> ${currentLanguage === 'en' ? 'Facility Preferences' : 'வசதி விருப்பத்தேர்வுகள்'}
+                            </h4>
+                            <div style="background: #f5f7fa; padding: 20px; border-radius: 10px;">
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                    ${preferences.facilityTypes.map(type => 
+                                        `<span style="background: white; padding: 6px 12px; border-radius: 20px; font-size: 13px; color: #667eea; border: 1px solid #667eea;">${type}</span>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        ` : ''}
+
+                        ${emergency.contactName ? `
+                        <div>
+                            <h4 style="font-size: 16px; font-weight: 600; color: #667eea; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                                <span>🚨</span> ${currentLanguage === 'en' ? 'Emergency Contact' : 'அவசரகால தொடர்பு'}
+                            </h4>
+                            <div style="background: #f5f7fa; padding: 20px; border-radius: 10px;">
+                                <div style="display: grid; gap: 12px;">
+                                    <div style="display: grid; grid-template-columns: 140px 1fr; gap: 10px;">
+                                        <span style="color: #666; font-weight: 500;">${currentLanguage === 'en' ? 'Name' : 'பெயர்'}:</span>
+                                        <span style="color: #333;">${emergency.contactName}</span>
+                                    </div>
+                                    <div style="display: grid; grid-template-columns: 140px 1fr; gap: 10px;">
+                                        <span style="color: #666; font-weight: 500;">${currentLanguage === 'en' ? 'Phone' : 'தொலைபேசி'}:</span>
+                                        <span style="color: #333;">${emergency.contactPhone || 'N/A'}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        ` : ''}
+
+                        ${preferences.notifications && preferences.notifications.length > 0 ? `
+                        <div>
+                            <h4 style="font-size: 16px; font-weight: 600; color: #667eea; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                                <span>🔔</span> ${currentLanguage === 'en' ? 'Notification Preferences' : 'அறிவிப்பு விருப்பத்தேர்வுகள்'}
+                            </h4>
+                            <div style="background: #f5f7fa; padding: 20px; border-radius: 10px;">
+                                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                                    ${preferences.notifications.map(type => 
+                                        `<span style="background: white; padding: 6px 12px; border-radius: 20px; font-size: 13px; color: #667eea; border: 1px solid #667eea;">${type}</span>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+
+            // Hide main content and show profile
+            const container = document.querySelector('.container');
+            container.innerHTML = profileHTML;
+        }
+
+        // Close profile and return to dashboard
+        function closeProfile() {
+            window.location.reload();
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm(currentLanguage === 'en' ? 'Are you sure you want to logout?' : 'நீங்கள் வெளியேற விரும்புகிறீர்களா?')) {
+                localStorage.removeItem('flushupUser');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Language translations
+        let currentLanguage = localStorage.getItem('flushupLanguage') || 'en';
+
+        const translations = {
+            en: {
+                langText: 'தமிழ்',
+                brandName: 'FlushUp',
+                logoutBtn: 'Logout',
+                welcomeTitle: 'Welcome back!',
+                welcomeSubtitle: "Here's what's happening with your sanitation access today.",
+                nearbyTitle: 'Nearby Toilets',
+                ratingsTitle: 'Your Reviews',
+                favoritesTitle: 'Saved Locations',
+                alertsTitle: 'Active Alerts',
+                quickActionsTitle: 'Quick Actions',
+                findToiletText: 'Find Nearest Toilet',
+                reportIssueText: 'Report Issue',
+                addReviewText: 'Add Review',
+                viewMapText: 'View Map',
+                recentActivityTitle: 'Recent Activity',
+                activity1: 'Reviewed "Central Station Toilet"',
+                activity1Time: '2 hours ago',
+                activity2: 'Found toilet near your location',
+                activity2Time: '5 hours ago',
+                activity3: 'Saved "Park Avenue Restroom"',
+                activity3Time: 'Yesterday',
+                // Sidebar translations
+                sidebarTitle: 'Menu',
+                menuSectionAccount: 'Account',
+                menuProfile: 'My Profile',
+                menuSettings: 'Settings',
+                menuAccessibility: 'Accessibility',
+                menuSectionActivity: 'Activity',
+                menuReviews: 'My Reviews',
+                menuSaved: 'Saved Locations',
+                menuHistory: 'History',
+                menuSectionHelp: 'Help & Support',
+                menuHelp: 'Help Center',
+                menuFeedback: 'Send Feedback',
+                menuAbout: 'About FlushUp',
+                menuLogout: 'Logout'
+            },
+            ta: {
+                langText: 'English',
+                brandName: 'FlushUp',
+                logoutBtn: 'வெளியேறு',
+                welcomeTitle: 'மீண்டும் வரவேற்கிறோம்!',
+                welcomeSubtitle: 'இன்று உங்கள் சுகாதார அணுகலில் என்ன நடக்கிறது என்பது இதோ.',
+                nearbyTitle: 'அருகிலுள்ள கழிவறைகள்',
+                ratingsTitle: 'உங்கள் மதிப்புரைகள்',
+                favoritesTitle: 'சேமிக்கப்பட்ட இடங்கள்',
+                alertsTitle: 'செயலில் உள்ள எச்சரிக்கைகள்',
+                quickActionsTitle: 'விரைவு செயல்கள்',
+                findToiletText: 'அருகிலுள்ள கழிவறையைக் கண்டறியவும்',
+                reportIssueText: 'சிக்கலைப் புகாரளிக்கவும்',
+                addReviewText: 'மதிப்புரை சேர்க்கவும்',
+                viewMapText: 'வரைபடத்தைப் பார்க்கவும்',
+                recentActivityTitle: 'சமீபத்திய செயல்பாடு',
+                activity1: '"சென்ட்ரல் ஸ்டேஷன் கழிவறை" மதிப்பாய்வு செய்யப்பட்டது',
+                activity1Time: '2 மணி நேரத்திற்கு முன்பு',
+                activity2: 'உங்கள் இருப்பிடத்திற்கு அருகில் கழிவறை கண்டுபிடிக்கப்பட்டது',
+                activity2Time: '5 மணி நேரத்திற்கு முன்பு',
+                activity3: '"பார்க் அவென்யூ ரெஸ்ட்ரூம்" சேமிக்கப்பட்டது',
+                activity3Time: 'நேற்று',
+                // Sidebar translations
+                sidebarTitle: 'மெனு',
+                menuSectionAccount: 'கணக்கு',
+                menuProfile: 'எனது சுயவிவரம்',
+                menuSettings: 'அமைப்புகள்',
+                menuAccessibility: 'அணுகல்தன்மை',
+                menuSectionActivity: 'செயல்பாடு',
+                menuReviews: 'எனது மதிப்புரைகள்',
+                menuSaved: 'சேமிக்கப்பட்ட இடங்கள்',
+                menuHistory: 'வரலாறு',
+                menuSectionHelp: 'உதவி & ஆதரவு',
+                menuHelp: 'உதவி மையம்',
+                menuFeedback: 'கருத்து அனுப்பவும்',
+                menuAbout: 'FlushUp பற்றி',
+                menuLogout: 'வெளியேறு'
+            }
+        };
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'ta' : 'en';
+            localStorage.setItem('flushupLanguage', currentLanguage);
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            const t = translations[currentLanguage];
+            
+            // Update navbar
+            document.getElementById('langText').textContent = t.langText;
+            document.getElementById('brandName').textContent = t.brandName;
+            
+            // Update sidebar
+            document.getElementById('sidebarTitle').textContent = t.sidebarTitle;
+            document.getElementById('menuSectionAccount').textContent = t.menuSectionAccount;
+            document.getElementById('menuProfile').textContent = t.menuProfile;
+            document.getElementById('menuSettings').textContent = t.menuSettings;
+            document.getElementById('menuAccessibility').textContent = t.menuAccessibility;
+            document.getElementById('menuSectionActivity').textContent = t.menuSectionActivity;
+            document.getElementById('menuReviews').textContent = t.menuReviews;
+            document.getElementById('menuSaved').textContent = t.menuSaved;
+            document.getElementById('menuHistory').textContent = t.menuHistory;
+            document.getElementById('menuSectionHelp').textContent = t.menuSectionHelp;
+            document.getElementById('menuHelp').textContent = t.menuHelp;
+            document.getElementById('menuFeedback').textContent = t.menuFeedback;
+            document.getElementById('menuAbout').textContent = t.menuAbout;
+            document.getElementById('menuLogout').textContent = t.menuLogout;
+            
+            // Update welcome section
+            document.getElementById('welcomeTitle').textContent = t.welcomeTitle;
+            document.getElementById('welcomeSubtitle').textContent = t.welcomeSubtitle;
+            
+            // Update stats
+            document.getElementById('nearbyTitle').textContent = t.nearbyTitle;
+            document.getElementById('ratingsTitle').textContent = t.ratingsTitle;
+            document.getElementById('favoritesTitle').textContent = t.favoritesTitle;
+            document.getElementById('alertsTitle').textContent = t.alertsTitle;
+            
+            // Update quick actions
+            document.getElementById('quickActionsTitle').textContent = t.quickActionsTitle;
+            document.getElementById('findToiletText').textContent = t.findToiletText;
+            document.getElementById('reportIssueText').textContent = t.reportIssueText;
+            document.getElementById('addReviewText').textContent = t.addReviewText;
+            document.getElementById('viewMapText').textContent = t.viewMapText;
+            
+            // Update recent activity
+            document.getElementById('recentActivityTitle').textContent = t.recentActivityTitle;
+            document.getElementById('activity1').textContent = t.activity1;
+            document.getElementById('activity1Time').textContent = t.activity1Time;
+            document.getElementById('activity2').textContent = t.activity2;
+            document.getElementById('activity2Time').textContent = t.activity2Time;
+            document.getElementById('activity3').textContent = t.activity3;
+            document.getElementById('activity3Time').textContent = t.activity3Time;
+        }
+
+        // Load language preference on page load - already handled in DOMContentLoaded above
+    </script>
+</body>
+</html>

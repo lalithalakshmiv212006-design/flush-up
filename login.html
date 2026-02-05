@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlushUp - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            width: 100%;
+            max-width: 400px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .language-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .language-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .login-header h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .login-header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .login-form {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-top: -15px;
+            margin-bottom: 25px;
+        }
+
+        .forgot-password a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.3s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            position: relative;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .social-btn {
+            width: 100%;
+            padding: 12px 20px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+            color: #3c4043;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        .social-btn:hover {
+            background: #f8f9fa;
+            border-color: #dadce0;
+            box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .signup-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .signup-link a:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+            border-left: 4px solid #c33;
+        }
+
+        .success-message {
+            background: #efe;
+            color: #3c3;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+            border-left: 4px solid #3c3;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                border-radius: 0;
+            }
+
+            .login-header {
+                padding: 30px 20px;
+            }
+
+            .login-form {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <button class="language-toggle" id="languageToggle" onclick="toggleLanguage()">
+                <span id="langIcon">🌐</span>
+                <span id="langText">தமிழ்</span>
+            </button>
+            <div class="logo">🚽</div>
+            <h1 id="headerTitle">FlushUp</h1>
+            <p id="headerSubtitle">Smart Sanitation Access Platform</p>
+        </div>
+
+        <div class="login-form">
+            <div class="error-message" id="errorMessage"></div>
+            <div class="success-message" id="successMessage"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">📧</span>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">🔒</span>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    </div>
+                </div>
+
+                <div class="forgot-password">
+                    <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <div class="social-login">
+                <button class="social-btn" id="googleLogin">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" style="width: 18px; height: 18px; margin-right: 8px; vertical-align: middle;">
+                    <span style="vertical-align: middle;">Sign in with Google</span>
+                </button>
+                <button class="social-btn facebook-btn" id="facebookLogin">
+                    <span style="background: #1877F2; color: white; width: 20px; height: 20px; border-radius: 3px; display: inline-flex; align-items: center; justify-content: center; margin-right: 8px; vertical-align: middle; font-weight: bold; font-size: 14px;">f</span>
+                    <span style="vertical-align: middle;">Sign in with Facebook</span>
+                </button>
+            </div>
+
+            <div class="signup-link">
+                Don't have an account? <a href="#" id="signupLink">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form submission handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Hide previous messages
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'none';
+            
+            // Basic validation
+            if (!email || !password) {
+                showError('Please fill in all fields');
+                return;
+            }
+            
+            // Simulate login (replace with actual API call)
+            simulateLogin(email, password);
+        });
+
+        function simulateLogin(email, password) {
+            // Show loading state
+            const loginBtn = document.querySelector('.login-btn');
+            const originalText = loginBtn.textContent;
+            loginBtn.textContent = 'Logging in...';
+            loginBtn.disabled = true;
+
+            // Simulate API call
+            setTimeout(() => {
+                // Demo credentials (replace with actual authentication)
+                if (email === 'demo@flushup.com' && password === 'demo123') {
+                    showSuccess('Login successful! Redirecting...');
+                    setTimeout(() => {
+                        // Redirect to dashboard
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    showError('Invalid email or password');
+                    loginBtn.textContent = originalText;
+                    loginBtn.disabled = false;
+                }
+            }, 1000);
+        }
+
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        function showSuccess(message) {
+            const successDiv = document.getElementById('successMessage');
+            successDiv.textContent = message;
+            successDiv.style.display = 'block';
+        }
+
+        // Social login handlers
+        document.getElementById('googleLogin').addEventListener('click', function() {
+            // In production, this would trigger Google OAuth
+            // For now, redirect to signup with pre-filled info
+            window.location.href = 'signup.html?source=google';
+        });
+
+        document.getElementById('facebookLogin').addEventListener('click', function() {
+            // In production, this would trigger Facebook OAuth
+            // For now, redirect to signup with pre-filled info
+            window.location.href = 'signup.html?source=facebook';
+        });
+
+        // Forgot password handler
+        document.getElementById('forgotPasswordLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Password reset functionality coming soon!');
+        });
+
+        // Signup link handler
+        document.getElementById('signupLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = 'signup.html';
+        });
+
+        // Language translations
+        let currentLanguage = localStorage.getItem('flushupLanguage') || 'en';
+
+        const translations = {
+            en: {
+                langText: 'தமிழ்',
+                headerTitle: 'FlushUp',
+                headerSubtitle: 'Smart Sanitation Access Platform',
+                emailLabel: 'Email Address',
+                emailPlaceholder: 'Enter your email',
+                passwordLabel: 'Password',
+                passwordPlaceholder: 'Enter your password',
+                forgotPassword: 'Forgot Password?',
+                loginBtn: 'Login',
+                orText: 'OR',
+                googleBtn: 'Sign in with Google',
+                facebookBtn: 'Sign in with Facebook',
+                signupText: "Don't have an account?",
+                signupLink: 'Sign Up'
+            },
+            ta: {
+                langText: 'English',
+                headerTitle: 'FlushUp',
+                headerSubtitle: 'ஸ்மார்ட் சுகாதார அணுகல் தளம்',
+                emailLabel: 'மின்னஞ்சல் முகவரி',
+                emailPlaceholder: 'உங்கள் மின்னஞ்சலை உள்ளிடவும்',
+                passwordLabel: 'கடவுச்சொல்',
+                passwordPlaceholder: 'உங்கள் கடவுச்சொல்லை உள்ளிடவும்',
+                forgotPassword: 'கடவுச்சொல்லை மறந்துவிட்டீர்களா?',
+                loginBtn: 'உள்நுழைக',
+                orText: 'அல்லது',
+                googleBtn: 'Google உடன் உள்நுழைக',
+                facebookBtn: 'Facebook உடன் உள்நுழைக',
+                signupText: 'கணக்கு இல்லையா?',
+                signupLink: 'பதிவு செய்க'
+            }
+        };
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'ta' : 'en';
+            localStorage.setItem('flushupLanguage', currentLanguage);
+            updateLanguage();
+        }
+
+        function updateLanguage() {
+            const t = translations[currentLanguage];
+            
+            // Update header
+            document.getElementById('langText').textContent = t.langText;
+            document.getElementById('headerTitle').textContent = t.headerTitle;
+            document.getElementById('headerSubtitle').textContent = t.headerSubtitle;
+            
+            // Update form labels
+            document.querySelector('label[for="email"]').textContent = t.emailLabel;
+            document.getElementById('email').placeholder = t.emailPlaceholder;
+            
+            document.querySelector('label[for="password"]').textContent = t.passwordLabel;
+            document.getElementById('password').placeholder = t.passwordPlaceholder;
+            
+            document.getElementById('forgotPasswordLink').textContent = t.forgotPassword;
+            
+            // Update buttons
+            document.querySelector('.login-btn').textContent = t.loginBtn;
+            document.querySelector('.divider span').textContent = t.orText;
+            
+            // Update social buttons
+            const googleBtn = document.getElementById('googleLogin');
+            googleBtn.querySelector('span:last-child').textContent = t.googleBtn;
+            
+            const facebookBtn = document.getElementById('facebookLogin');
+            facebookBtn.querySelector('span:last-child').textContent = t.facebookBtn;
+            
+            // Update signup link
+            document.querySelector('.signup-link').innerHTML = t.signupText + ' <a href="signup.html" id="signupLink">' + t.signupLink + '</a>';
+            
+            // Re-attach event listener to signup link
+            document.getElementById('signupLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                window.location.href = 'signup.html';
+            });
+        }
+
+        // Load language preference on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            updateLanguage();
+        });
+    </script>
+</body>
+</html>
